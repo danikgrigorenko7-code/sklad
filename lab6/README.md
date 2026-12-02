@@ -109,3 +109,4 @@ https://danikgrigorenko7-code.github.io/sklad/lab6/ (или аналогично
 ## Ссылка на Actions
 
 https://github.com/danikgrigorenko7-code/sklad/actions
+# Обновление
