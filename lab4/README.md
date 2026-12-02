@@ -52,7 +52,7 @@ lab4/
 └── README.md
 ```
 
-## Как запустить юнит-тесты
+## Запуск юнит-тестов
 
 Установка зависимостей:
 
@@ -65,45 +65,6 @@ pip install -r requirements.txt
 ```bash
 pytest test_main.py
 ```
-
-Покрытие из корня репозитория:
-
-```bash
-pytest lab4/test_main.py --cov=main --cov-report=term-missing
-```
-
-## Как запустить BDD
-
-Шаги (`features/steps/grade_steps.py`) подключаются через `conftest.py` в папке
-`features`, сценарии объявлены в `features/test_grade_status_bdd.py`
-(декоративный вход `scenarios(...)` для обоих `.feature` файлов).
-
-Запуск из корня репозитория:
-
-```bash
-pytest lab4/features
-```
-
-Все 7 сценариев Gherkin проходят (4 для `grade_status`, 3 для `can_retake`).
-
-## Как получить отчёт о покрытии
-
-Текстовый отчёт с непокрытыми строками:
-
-```bash
-pytest lab4/test_main.py --cov=main --cov-report=term-missing
-```
-
-HTML-отчёт (файл `htmlcov/index.html`):
-
-```bash
-pytest lab4/test_main.py --cov=main --cov-report=html
-```
-
-## Результат покрытия
-
-Фактический вывод `--cov-report=term-missing` (20 тестов, все проходят):
-
 ```text
 ================================ tests coverage ================================
 _______________ coverage: platform linux, python 3.12.10-final-0 _______________
@@ -116,7 +77,27 @@ TOTAL             12      0   100%
 ============================== 20 passed in 0.06s ==============================
 ```
 
-Покрытие `main.py` — **100%** (требование ≥ 90% выполнено).
+## Запуск BDD
+```bash
+python -m pytest lab4/features/ -v
+```
+```text
+============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\shukin\sklad
+plugins: bdd-9.0.1, cov-7.1.0
+collected 7 items
+
+lab4/features/test_grade_status_bdd.py::test_student_receives_fail_for_score_below_40 PASSED [ 14%]
+lab4/features/test_grade_status_bdd.py::test_student_receives_pass_for_score_between_40_and_69 PASSED [ 28%]
+lab4/features/test_grade_status_bdd.py::test_student_receives_excellent_for_score_of_70_or_higher PASSED [ 42%]
+lab4/features/test_grade_status_bdd.py::test_invalid_score_raises_an_error PASSED [ 57%]
+lab4/features/test_grade_status_bdd.py::test_student_can_retake_after_failing_with_attempts_remaining PASSED [ 71%]
+lab4/features/test_grade_status_bdd.py::test_student_cannot_retake_a_passing_grade PASSED [ 85%]
+lab4/features/test_grade_status_bdd.py::test_student_cannot_retake_when_attempts_are_exhausted PASSED [100%]
+
+============================== 7 passed in 0.02s ==============================
+```
 
 ## Red–Green–Refactor (кратко)
 
