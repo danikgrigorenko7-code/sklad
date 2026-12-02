@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор ИМТ — Лабораторная 6</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        h1 { color: #333; }
+        .category { background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .formula { background: #e8f4f8; padding: 15px; border-left: 4px solid #2196F3; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>Калькулятор индекса массы тела (ИМТ)</h1>
+    <p><strong>Студент:</strong> Григоренко Д. В.</p>
+    <p><strong>Вариант:</strong> 8</p>
+
+    <h2>Формула расчёта</h2>
+    <div class="formula">
+        <p>ИМТ = вес (кг) / рост (м)²</p>
+    </div>
+
+    <h2>Категории ИМТ</h2>
+    <div class="category"><strong>Underweight:</strong> ИМТ &lt; 18.5</div>
+    <div class="category"><strong>Normal:</strong> 18.5 ≤ ИМТ &lt; 25</div>
+    <div class="category"><strong>Overweight:</strong> 25 ≤ ИМТ &lt; 30</div>
+    <div class="category"><strong>Obesity:</strong> ИМТ ≥ 30</div>
+
+    <h2>Примеры использования</h2>
+    <ul>
+        <li>Вес 70 кг, рост 1.75 м → ИМТ = 22.86 → <strong>Normal</strong></li>
+        <li>Вес 60 кг, рост 1.70 м → ИМТ = 20.76 → <strong>Normal</strong></li>
+        <li>Вес 85 кг, рост 1.75 м → ИМТ = 27.76 → <strong>Overweight</strong></li>
+    </ul>
+
+    <h2>CI/CD статус</h2>
+    <p>Автоматические тесты запускаются при каждом push в ветку lab-06.</p>
+    <p>Эта страница публикуется на GitHub Pages автоматически.</p>
+</body>
+</html>
